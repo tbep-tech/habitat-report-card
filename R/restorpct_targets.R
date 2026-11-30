@@ -26,6 +26,10 @@ subtdyr <- 2024
 nodatyr <- 2017
 updatyr <- 2023
 
+# use to investigate questionable patterns by habitat in the current year (output habcur)
+curyr <- 2026
+hab <- "Tidal Tributaries" 
+
 # starting restoration data for 2023 (inter/supratidal) and 2024 (subtidal)
 # manually add 2017 for not tracked
 strdat <- bind_rows(
@@ -47,6 +51,11 @@ strdat <- bind_rows(
 restdat <- read.csv(pth, stringsAsFactors = F) |>
   #fixing mistake in restoration table, Perico Bayou oyster restoration in 2019, 300 acres is incorrect, 300ftX3.5ft~1000sqft or 0.02 acres
   mutate(Acres=if_else(View_Detail==19688, 0.02, Acres))
+
+#use to investigate patterns by habitat if questionable in summaries
+habcur <- restdat%>%
+  filter(PrimaryHabitat== hab & Federal_Fiscal_Year==curyr
+         )
 
 # currrent restoration data since 2017
 curdat <- restdat |>
