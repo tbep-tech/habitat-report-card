@@ -28,7 +28,7 @@ updatyr <- 2023
 
 # use to investigate questionable patterns by habitat in the current year (output habcur)
 curyr <- 2026
-hab <- "Tidal Tributaries" 
+hab <- 'Non-forested Freshwater Wetlands' 
 
 # starting restoration data for 2023 (inter/supratidal) and 2024 (subtidal)
 # manually add 2017 for not tracked
